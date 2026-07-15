@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Madolyn's Skin Ritual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" href="data:,">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skin Ritual">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg: #E7F2F8;
+  --card: #FFFFFF;
+  --sage: #5D8AA3;
+  --sky: #5D8AA3;
+  --clay: #B98868;
+  --status-green: #6B8F71;
+  --brown: #6B4226;
+  --ink: #2E2A26;
+  --muted: #7C8A96;
+  --line: #D3E3EC;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Nunito Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+}
+
+.title-row{
+  display:flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+.eyebrow{
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sky);
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+h1{
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 40px;
+  margin: 0;
+  color: var(--brown);
+}
+.header-right{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
+.backup-buttons{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.stats{
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  gap: 16px;
+}
+.stats b{ color: var(--ink); font-weight: 700; }
+
+/* Tabs */
+.tabs{
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.tab{
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .15s;
+  font-family: 'Nunito Sans', sans-serif;
+}
+.tab:hover{ color: var(--sage); }
+.tab.active{
+  color: var(--sage);
+  border-bottom-color: var(--sage);
+}
+
+/* Controls */
+.controls{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.search input{
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+.search input:focus{ border-color: var(--sage); }
+.search{ flex: 1 1 220px; }
+
+.pill-group{ display:flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pill{
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.pill.active{
+  background: var(--sage);
+  border-color: var(--sage);
+  color: white;
+}
+select.sort{
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+  max-width: 130px;
+}
+select.sort.is-active{
+  background: var(--sage);
+  border-color: var(--sage);
+  color: white;
+}
+
+/* Category tiles */
+.tiles-grid{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+@media (max-width: 640px){
+  .tiles-grid{ grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 420px){
+  .tiles-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+.tile{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 62px;
+}
+.tile:hover{ transform: translateY(-2px); box-shadow: 0 6px 14px rgba(92,122,94,0.12); }
+.tile.active{ background-color: var(--sage); border-color: var(--sage); }
+.tile.active .tile-count, .tile.active .tile-label{ color: white; }
+.tile.has-image .tile-count, .tile.has-image .tile-label{ color: white; }
+.tile-img-btn{
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.85);
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.tile:hover .tile-img-btn{ opacity: 1; }
+.tile-remove-btn{
+  position: absolute;
+  top: 5px;
+  right: 28px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.85);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.tile:hover .tile-remove-btn{ opacity: 1; }
+.tile-count{
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--brown);
+  line-height: 1;
+}
+.tile-label{
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.results-count{
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.results-count b{ color: var(--ink); font-weight: 700; }
+
+/* Product grid */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.card{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card:hover{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(92,122,94,0.10); }
+.card-top{ display:flex; align-items:flex-start; justify-content: space-between; gap: 8px; }
+.status-dot{ width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink:0; }
+.status-In\ Rotation{ background: var(--status-green); }
+.status-Storage{ background: var(--sky); }
+.status-Wishlist{ background: var(--clay); }
+.status-Used\ Up{ background: #B4A0A6; }
+
+.ampm-badge{
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--sky);
+  background: #EAF1F0;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.brand{
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky);
+  font-weight: 700;
+  margin: 0;
+}
+.pname{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 2px 0 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.ingredients-line{
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  font-style: italic;
+}
+.tags{ display:flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.tag{
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #F0F4EE;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.empty{
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 70px 20px;
+  color: var(--muted);
+}
+.empty h2{
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--brown);
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+/* Routine view */
+.routine-wrap{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+@media (max-width: 700px){
+  .routine-wrap{ grid-template-columns: 1fr; }
+}
+.routine-col h2{
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--brown);
+  margin: 0 0 4px;
+}
+.routine-col .routine-sub{
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.routine-steps{
+  position: relative;
+  padding-left: 28px;
+}
+.routine-steps::before{
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+.routine-step{
+  position: relative;
+  padding-bottom: 20px;
+  cursor: pointer;
+}
+.routine-step:last-child{ padding-bottom: 0; }
+.step-num{
+  position: absolute;
+  left: -28px;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1.5px solid var(--sage);
+  color: var(--sage);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito Sans', sans-serif;
+}
+.step-content{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition: box-shadow .15s, transform .15s;
+}
+.routine-step:hover .step-content{
+  box-shadow: 0 6px 14px rgba(92,122,94,0.10);
+  transform: translateX(2px);
+}
+.step-brand{
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky);
+  font-weight: 700;
+  margin: 0;
+}
+.step-name{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1px 0 0;
+}
+.step-cat{
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+.routine-empty{
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0 20px 28px;
+}
+
+/* FAB */
+.fab{
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: white;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(92,122,94,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .15s;
+  z-index: 40;
+}
+.fab:hover{ transform: scale(1.06); }
+
+/* Modal */
+.overlay{
+  position: fixed; inset: 0;
+  background: rgba(38,48,37,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.overlay.show{ display: flex; }
+.modal{
+  background: #FAFCF8;
+  border-radius: 18px;
+  padding: 28px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.22);
+}
+.modal h2{
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--brown);
+  margin: 0 0 18px;
+  font-size: 24px;
+}
+.field{ margin-bottom: 13px; }
+.field label{
+  display:block;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.field input[type=text], .field input[type=number], .field select, .field textarea{
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus{ border-color: var(--sage); }
+.field textarea{ resize: vertical; min-height: 55px; }
+.row2{ display:grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.field-hint{ font-size: 11px; color: var(--muted); margin: 5px 0 0; }
+
+.modal-actions{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+.btn{
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.btn:hover{ opacity: 0.88; }
+.btn-primary{ background: var(--sage); color: white; }
+.btn-ghost{ background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.btn-danger{ background: transparent; color: #B4726B; }
+.btn-tiny{ padding: 6px 11px; font-size: 12px; }
+
+.loading-msg{ text-align:center; padding: 60px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="title-row">
+    <div>
+      <p class="eyebrow">Skincare Inventory</p>
+      <h1>Madolyn's Skin Ritual</h1>
+    </div>
+    <div class="header-right">
+      <div class="stats" id="stats"></div>
+      <div class="backup-buttons">
+        <button type="button" class="btn btn-ghost btn-tiny" id="exportCsvBtn">Export to CSV</button>
+        <button type="button" class="btn btn-ghost btn-tiny" id="exportRoutineBtn">Export Routine</button>
+        <button type="button" class="btn btn-ghost btn-tiny" id="exportBtn">Export backup</button>
+        <button type="button" class="btn btn-ghost btn-tiny" id="importBtn">Import backup</button>
+        <input type="file" id="importInput" accept="application/json,.json" style="display:none;">
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="all">All Products</div>
+    <div class="tab" data-tab="routine">My Routine</div>
+    <div class="tab" data-tab="storage">In Storage</div>
+  </div>
+
+  <!-- ALL PRODUCTS VIEW -->
+  <div id="viewAll">
+    <div class="controls">
+      <div class="search"><input type="text" id="searchInput" placeholder="Search brand, product, or ingredients…"></div>
+      <select class="sort" id="statusSelect"></select>
+      <select class="sort" id="ampmSelect"></select>
+      <select class="sort" id="sortSelect">
+        <option value="recent">Newest first</option>
+        <option value="brand">Brand A–Z</option>
+        <option value="name">Product A–Z</option>
+        <option value="step">Routine step</option>
+      </select>
+    </div>
+
+    <div class="tiles-grid" id="categoryTiles"></div>
+    <input type="file" id="tileImageInput" accept="image/*" style="display:none;">
+
+    <p class="results-count" id="resultsCount"></p>
+
+    <div class="grid" id="grid">
+      <div class="loading-msg">Loading your shelf…</div>
+    </div>
+  </div>
+
+  <!-- ROUTINE VIEW -->
+  <div id="viewRoutine" style="display:none;">
+    <div class="routine-wrap">
+      <div class="routine-col">
+        <h2>☀️ AM Routine</h2>
+        <p class="routine-sub">In order, in rotation right now</p>
+        <div class="routine-steps" id="amSteps"></div>
+      </div>
+      <div class="routine-col">
+        <h2>🌙 PM Routine</h2>
+        <p class="routine-sub">In order, in rotation right now</p>
+        <div class="routine-steps" id="pmSteps"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORAGE VIEW -->
+  <div id="viewStorage" style="display:none;">
+    <p class="results-count" id="storageCount"></p>
+    <div class="grid" id="storageGrid"></div>
+  </div>
+
+</div>
+
+<button class="fab" id="addBtn" title="Add product">+</button>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">Add a product</h2>
+    <input type="hidden" id="editId">
+
+    <div class="field">
+      <label>Brand</label>
+      <input type="text" id="fBrand" placeholder="e.g. The Ordinary">
+    </div>
+    <div class="field">
+      <label>Product name</label>
+      <input type="text" id="fName" placeholder="e.g. Niacinamide 10% + Zinc 1%">
+    </div>
+    <div class="field">
+      <label>Key ingredients / actives (optional)</label>
+      <input type="text" id="fIngredients" placeholder="e.g. Niacinamide, Zinc PCA">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Category</label>
+        <select id="fCategory">
+          <option>Cleanser</option>
+          <option>Toner</option>
+          <option>Essence</option>
+          <option>Serum</option>
+          <option>Treatment</option>
+          <option>Exfoliant</option>
+          <option>Eye Cream</option>
+          <option>Moisturizer</option>
+          <option>Facial Oil</option>
+          <option>Sunscreen</option>
+          <option>Mask</option>
+          <option>Mist</option>
+          <option>Lip Care</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Size</label>
+        <select id="fSize">
+          <option>Full Size</option>
+          <option>Travel Size</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Status</label>
+        <select id="fStatus">
+          <option>In Rotation</option>
+          <option>Storage</option>
+          <option>Wishlist</option>
+          <option>Used Up</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>When used</label>
+        <select id="fAmPm">
+          <option>AM</option>
+          <option>PM</option>
+          <option>Both</option>
+          <option>N/A</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Routine step (order)</label>
+      <input type="number" id="fStep" min="1" max="20">
+      <p class="field-hint">Auto-suggested from category — lower numbers come first in your routine.</p>
+    </div>
+
+    <div class="field">
+      <label>Notes (optional)</label>
+      <textarea id="fNotes" placeholder="Patch test results, repurchase notes, how it layers…"></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="deleteBtn" style="display:none;">Delete</button>
+      <div style="flex:1;"></div>
+      <button class="btn btn-ghost" id="cancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'skincare-products';
+const TILE_IMAGE_KEY = 'skincare-tile-images';
+let tileImages = {};
+const CATEGORIES = ['All','Cleanser','Toner','Essence','Serum','Treatment','Exfoliant','Eye Cream','Moisturizer','Facial Oil','Sunscreen','Mask','Mist','Lip Care','Other'];
+const STATUSES = ['All','In Rotation','Storage','Wishlist','Used Up'];
+const AMPMS = ['All','AM','PM','Both','N/A'];
+
+const STEP_SUGGESTIONS = {
+  'Cleanser': 1, 'Mist': 2, 'Toner': 2, 'Exfoliant': 3, 'Essence': 3,
+  'Serum': 4, 'Treatment': 4, 'Eye Cream': 5, 'Moisturizer': 6,
+  'Facial Oil': 7, 'Sunscreen': 8, 'Mask': 9, 'Lip Care': 9, 'Other': 9
+};
+
+let products = [];
+let activeCategory = 'All';
+let activeStatus = 'All';
+let activeAmPm = 'All';
+let searchTerm = '';
+let editingId = null;
+let currentTab = 'all';
+
+function uid(){ return 'sk_' + Date.now() + '_' + Math.random().toString(36).slice(2,8); }
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+async function loadProducts(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    products = raw ? JSON.parse(raw) : [];
+  }catch(e){
+    products = [];
+  }
+}
+async function saveProducts(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  }catch(e){
+    console.error('Storage error', e);
+  }
+}
+
+async function loadTileImages(){
+  try{
+    const raw = localStorage.getItem(TILE_IMAGE_KEY);
+    tileImages = raw ? JSON.parse(raw) : {};
+  }catch(e){
+    tileImages = {};
+  }
+}
+async function saveTileImages(){
+  try{
+    localStorage.setItem(TILE_IMAGE_KEY, JSON.stringify(tileImages));
+  }catch(e){
+    console.error('Storage error', e);
+  }
+}
+
+/* --- Tabs --- */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick = ()=>{
+    currentTab = t.dataset.tab;
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('viewAll').style.display = currentTab === 'all' ? 'block' : 'none';
+    document.getElementById('viewRoutine').style.display = currentTab === 'routine' ? 'block' : 'none';
+    document.getElementById('viewStorage').style.display = currentTab === 'storage' ? 'block' : 'none';
+    render();
+  };
+});
+
+/* --- Category tiles --- */
+function buildCategoryTiles(){
+  const wrap = document.getElementById('categoryTiles');
+  wrap.innerHTML = '';
+  CATEGORIES.filter(c=>c!=='All').forEach(cat=>{
+    const count = products.filter(p=>p.category===cat).length;
+    const img = tileImages[cat];
+
+    const tile = document.createElement('div');
+    tile.className = 'tile' + (activeCategory===cat ? ' active' : '') + (img ? ' has-image' : '');
+    if(img){
+      tile.style.backgroundImage = `linear-gradient(rgba(43,36,32,0.15), rgba(43,36,32,0.5)), url('${img}')`;
+    }
+    tile.onclick = ()=>{
+      activeCategory = (activeCategory === cat) ? 'All' : cat;
+      render();
+    };
+
+    const content = document.createElement('div');
+    content.innerHTML = `<div class="tile-count">${count}</div><div class="tile-label">${escapeHtml(cat)}</div>`;
+    tile.appendChild(content);
+
+    const imgBtn = document.createElement('button');
+    imgBtn.type = 'button';
+    imgBtn.className = 'tile-img-btn';
+    imgBtn.title = img ? 'Change photo' : 'Add photo';
+    imgBtn.textContent = '🖼️';
+    imgBtn.onclick = (e)=>{
+      e.stopPropagation();
+      pendingTileCategory = cat;
+      document.getElementById('tileImageInput').click();
+    };
+    tile.appendChild(imgBtn);
+
+    if(img){
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'tile-remove-btn';
+      removeBtn.title = 'Remove photo';
+      removeBtn.textContent = '×';
+      removeBtn.onclick = async (e)=>{
+        e.stopPropagation();
+        delete tileImages[cat];
+        await saveTileImages();
+        buildCategoryTiles();
+      };
+      tile.appendChild(removeBtn);
+    }
+
+    wrap.appendChild(tile);
+  });
+}
+
+/* --- Filter dropdowns --- */
+function buildFilterSelects(){
+  const statusSelect = document.getElementById('statusSelect');
+  statusSelect.innerHTML = STATUSES.map(s=>
+    `<option value="${s}"${s===activeStatus?' selected':''}>${s==='All' ? 'Status' : s}</option>`
+  ).join('');
+  statusSelect.classList.toggle('is-active', activeStatus !== 'All');
+
+  const ampmSelect = document.getElementById('ampmSelect');
+  ampmSelect.innerHTML = AMPMS.map(a=>
+    `<option value="${a}"${a===activeAmPm?' selected':''}>${a==='All' ? 'AM/PM' : a}</option>`
+  ).join('');
+  ampmSelect.classList.toggle('is-active', activeAmPm !== 'All');
+}
+
+/* --- Filtering (All Products tab) --- */
+function getFiltered(){
+  let list = products.filter(p=>{
+    const matchCat = activeCategory==='All' || p.category===activeCategory;
+    const matchStatus = activeStatus==='All' || p.status===activeStatus;
+    const matchAmPm = activeAmPm==='All' || p.amPm===activeAmPm;
+    const term = searchTerm.toLowerCase();
+    const matchSearch = !term ||
+      (p.brand||'').toLowerCase().includes(term) ||
+      (p.name||'').toLowerCase().includes(term) ||
+      (p.ingredients||'').toLowerCase().includes(term) ||
+      (p.notes||'').toLowerCase().includes(term);
+    return matchCat && matchStatus && matchAmPm && matchSearch;
+  });
+
+  const sortVal = document.getElementById('sortSelect').value;
+  if(sortVal==='brand') list.sort((a,b)=>(a.brand||'').localeCompare(b.brand||''));
+  else if(sortVal==='name') list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  else if(sortVal==='step') list.sort((a,b)=>(a.step||99)-(b.step||99));
+  else list.sort((a,b)=>(b.dateAdded||0)-(a.dateAdded||0));
+
+  return list;
+}
+
+function renderCard(p){
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.onclick = ()=> openModal(p);
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="ampm-badge">${escapeHtml(p.amPm || 'N/A')}</span>
+      <div class="status-dot status-${(p.status||'In Rotation').replace(' ','\\ ')}" title="${p.status}"></div>
+    </div>
+    <div>
+      <p class="brand">${escapeHtml(p.brand || 'Unbranded')}</p>
+      <p class="pname">${escapeHtml(p.name || 'Untitled product')}</p>
+      ${p.ingredients ? `<p class="ingredients-line">${escapeHtml(p.ingredients)}</p>` : ''}
+    </div>
+    <div class="tags">
+      ${p.category ? `<span class="tag">${escapeHtml(p.category)}</span>` : ''}
+      ${p.size ? `<span class="tag">${escapeHtml(p.size)}</span>` : ''}
+      ${p.step ? `<span class="tag">Step ${p.step}</span>` : ''}
+    </div>
+  `;
+  return card;
+}
+
+function renderAllTab(){
+  buildCategoryTiles();
+  buildFilterSelects();
+  const grid = document.getElementById('grid');
+  const list = getFiltered();
+
+  const resultsEl = document.getElementById('resultsCount');
+  if(products.length===0){ resultsEl.textContent=''; }
+  else if(list.length===products.length){ resultsEl.innerHTML = `<b>${list.length}</b> product${list.length===1?'':'s'}`; }
+  else{ resultsEl.innerHTML = `Showing <b>${list.length}</b> of <b>${products.length}</b> products`; }
+
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty">
+      <h2>${products.length===0 ? 'Your shelf is empty' : 'Nothing matches'}</h2>
+      <p>${products.length===0 ? 'Add your first product to get started.' : 'Try a different search or filter.'}</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = '';
+  list.forEach(p=> grid.appendChild(renderCard(p)));
+}
+
+/* --- Routine tab --- */
+function renderRoutineTab(){
+  const inRotation = products.filter(p=>p.status==='In Rotation');
+  const amList = inRotation.filter(p=>p.amPm==='AM' || p.amPm==='Both').sort((a,b)=>(a.step||99)-(b.step||99));
+  const pmList = inRotation.filter(p=>p.amPm==='PM' || p.amPm==='Both').sort((a,b)=>(a.step||99)-(b.step||99));
+
+  function buildStepsHtml(list){
+    if(list.length===0) return `<div class="routine-empty">Nothing in rotation yet for this time of day.</div>`;
+    return list.map((p,i)=>`
+      <div class="routine-step" data-id="${p.id}">
+        <div class="step-num">${p.step || (i+1)}</div>
+        <div class="step-content">
+          <p class="step-brand">${escapeHtml(p.brand || 'Unbranded')}</p>
+          <p class="step-name">${escapeHtml(p.name || 'Untitled product')}</p>
+          <p class="step-cat">${escapeHtml(p.category || '')}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const amWrap = document.getElementById('amSteps');
+  amWrap.innerHTML = buildStepsHtml(amList);
+  amWrap.querySelectorAll('.routine-step').forEach(el=>{
+    el.onclick = ()=>{
+      const p = products.find(x=>x.id===el.dataset.id);
+      if(p) openModal(p);
+    };
+  });
+
+  const pmWrap = document.getElementById('pmSteps');
+  pmWrap.innerHTML = buildStepsHtml(pmList);
+  pmWrap.querySelectorAll('.routine-step').forEach(el=>{
+    el.onclick = ()=>{
+      const p = products.find(x=>x.id===el.dataset.id);
+      if(p) openModal(p);
+    };
+  });
+}
+
+/* --- Storage tab --- */
+function renderStorageTab(){
+  const storageItems = products.filter(p=>p.status==='Storage');
+  const countEl = document.getElementById('storageCount');
+  countEl.innerHTML = `<b>${storageItems.length}</b> product${storageItems.length===1?'':'s'} in storage`;
+
+  const grid = document.getElementById('storageGrid');
+  if(storageItems.length===0){
+    grid.innerHTML = `<div class="empty">
+      <h2>Nothing in storage</h2>
+      <p>Products marked "Storage" (your backup stash) will show up here.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = '';
+  storageItems.forEach(p=> grid.appendChild(renderCard(p)));
+}
+
+/* --- Master render --- */
+function render(){
+  document.getElementById('stats').innerHTML =
+    `<span><b>${products.length}</b> total</span><span><b>${products.filter(p=>p.status==='In Rotation').length}</b> in rotation</span>`;
+
+  if(currentTab==='all') renderAllTab();
+  else if(currentTab==='routine') renderRoutineTab();
+  else if(currentTab==='storage') renderStorageTab();
+}
+
+/* --- Modal --- */
+function openModal(p){
+  editingId = p ? p.id : null;
+  document.getElementById('modalTitle').textContent = p ? 'Edit product' : 'Add a product';
+  document.getElementById('fBrand').value = p ? p.brand||'' : '';
+  document.getElementById('fName').value = p ? p.name||'' : '';
+  document.getElementById('fIngredients').value = p ? p.ingredients||'' : '';
+  document.getElementById('fCategory').value = p ? p.category||'Serum' : 'Serum';
+  document.getElementById('fSize').value = p ? p.size||'Full Size' : 'Full Size';
+  document.getElementById('fStatus').value = p ? p.status||'In Rotation' : 'In Rotation';
+  document.getElementById('fAmPm').value = p ? p.amPm||'AM' : 'AM';
+  document.getElementById('fStep').value = p ? (p.step || STEP_SUGGESTIONS[p.category] || 5) : (STEP_SUGGESTIONS['Serum'] || 5);
+  document.getElementById('fNotes').value = p ? p.notes||'' : '';
+  document.getElementById('deleteBtn').style.display = p ? 'inline-block' : 'none';
+  document.getElementById('overlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  editingId = null;
+}
+document.getElementById('fCategory').onchange = (e)=>{
+  const suggested = STEP_SUGGESTIONS[e.target.value];
+  if(suggested) document.getElementById('fStep').value = suggested;
+};
+
+async function handleSave(){
+  const brand = document.getElementById('fBrand').value.trim();
+  const name = document.getElementById('fName').value.trim();
+  if(!brand && !name){ alert('Please add at least a brand or product name.'); return; }
+
+  const data = {
+    brand, name,
+    ingredients: document.getElementById('fIngredients').value.trim(),
+    category: document.getElementById('fCategory').value,
+    size: document.getElementById('fSize').value,
+    status: document.getElementById('fStatus').value,
+    amPm: document.getElementById('fAmPm').value,
+    step: parseInt(document.getElementById('fStep').value) || null,
+    notes: document.getElementById('fNotes').value.trim(),
+  };
+
+  if(editingId){
+    const idx = products.findIndex(p=>p.id===editingId);
+    if(idx>-1) products[idx] = {...products[idx], ...data};
+  }else{
+    products.push({ id: uid(), dateAdded: Date.now(), ...data });
+  }
+  await saveProducts();
+  closeModal();
+  render();
+}
+
+async function handleDelete(){
+  if(!editingId) return;
+  if(!confirm('Remove this product from your shelf?')) return;
+  products = products.filter(p=>p.id!==editingId);
+  await saveProducts();
+  closeModal();
+  render();
+}
+
+document.getElementById('addBtn').onclick = ()=> openModal(null);
+document.getElementById('cancelBtn').onclick = closeModal;
+document.getElementById('saveBtn').onclick = handleSave;
+document.getElementById('deleteBtn').onclick = handleDelete;
+document.getElementById('overlay').onclick = (e)=>{ if(e.target.id==='overlay') closeModal(); };
+document.getElementById('searchInput').oninput = (e)=>{ searchTerm = e.target.value; render(); };
+document.getElementById('sortSelect').onchange = render;
+document.getElementById('statusSelect').onchange = (e)=>{ activeStatus = e.target.value; render(); };
+document.getElementById('ampmSelect').onchange = (e)=>{ activeAmPm = e.target.value; render(); };
+
+function csvEscape(val){
+  const str = (val===undefined||val===null) ? '' : String(val);
+  if(/[",\n]/.test(str)) return '"' + str.replace(/"/g,'""') + '"';
+  return str;
+}
+document.getElementById('exportCsvBtn').onclick = ()=>{
+  const headers = ['Brand','Product Name','Ingredients','Category','Size','Status','AM/PM','Step','Notes'];
+  const rows = products.map(p=>[p.brand,p.name,p.ingredients,p.category,p.size,p.status,p.amPm,p.step,p.notes]);
+  const csv = [headers, ...rows].map(r=>r.map(csvEscape).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `skin-ritual-export-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById('exportRoutineBtn').onclick = ()=>{
+  const inRotation = products.filter(p=>p.status==='In Rotation');
+  const toStep = (p)=>({ step: p.step || 99, brand: p.brand||'', name: p.name||'', category: p.category||'' });
+
+  const routine = {
+    updatedAt: new Date().toISOString(),
+    am: inRotation.filter(p=>p.amPm==='AM' || p.amPm==='Both').sort((a,b)=>(a.step||99)-(b.step||99)).map(toStep),
+    pm: inRotation.filter(p=>p.amPm==='PM' || p.amPm==='Both').sort((a,b)=>(a.step||99)-(b.step||99)).map(toStep)
+  };
+
+  const blob = new Blob([JSON.stringify(routine, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'routine.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+let pendingTileCategory = null;
+
+document.getElementById('tileImageInput').onchange = (e)=>{
+  const file = e.target.files[0];
+  if(!file || !pendingTileCategory) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    const img = new Image();
+    img.onload = async ()=>{
+      const maxWidth = 500;
+      const scale = Math.min(1, maxWidth / img.naturalWidth);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      tileImages[pendingTileCategory] = dataUrl;
+      await saveTileImages();
+      pendingTileCategory = null;
+      document.getElementById('tileImageInput').value = '';
+      buildCategoryTiles();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+
+/* --- Backup: export / import (JSON) --- */
+document.getElementById('exportBtn').onclick = ()=>{
+  const backup = {
+    exportedAt: new Date().toISOString(),
+    products,
+    tileImages
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const dateStr = new Date().toISOString().slice(0,10);
+  a.href = url;
+  a.download = `skin-ritual-backup-${dateStr}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById('importBtn').onclick = ()=>{
+  document.getElementById('importInput').click();
+};
+
+document.getElementById('importInput').onchange = (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader2 = new FileReader();
+  reader2.onload = async (ev)=>{
+    let parsed;
+    try{
+      parsed = JSON.parse(ev.target.result);
+    }catch(err){
+      alert("That file doesn't look like a valid backup.");
+      return;
+    }
+    if(!parsed || !Array.isArray(parsed.products)){
+      alert("That file doesn't look like a valid backup.");
+      return;
+    }
+    const proceed = confirm(
+      `This will replace your current shelf (${products.length} items) with the backup (${parsed.products.length} items). Continue?`
+    );
+    if(!proceed){
+      document.getElementById('importInput').value = '';
+      return;
+    }
+    products = parsed.products || [];
+    tileImages = parsed.tileImages || {};
+    await saveProducts();
+    await saveTileImages();
+    document.getElementById('importInput').value = '';
+    render();
+    alert('Backup restored.');
+  };
+  reader2.readAsText(file);
+};
+
+async function init(){
+  await Promise.all([loadProducts(), loadTileImages()]);
+  render();
+}
+init();
+</script>
+</body>
+</html>
